@@ -15,6 +15,9 @@ test("homepage owns its assets and links into the application", async ({
   await expect(
     page.getByRole("link", { name: "Khám phá giải pháp" })
   ).toHaveAttribute("href", "/app/demo");
+  await expect(
+    page.getByRole("link", { name: "Dùng thử API Writing" })
+  ).toHaveAttribute("href", "/app/demo/scoring#demo-steps");
   await page.evaluate(() => document.fonts.ready);
   expect(failures).toEqual([]);
   expect(await page.locator('[src^="/app/"]').count()).toBe(0);
