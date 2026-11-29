@@ -16,9 +16,7 @@ export default function LandingPage() {
     )
   )
     .replaceAll('href="/product', 'href="/app/product')
-    .replaceAll('href="/demo', 'href="/app/demo')
-    .replaceAll('src="/meltano-mirror/', 'src="/app/meltano-mirror/')
-    .replaceAll('src="/assets/', 'src="/app/assets/');
+    .replaceAll('href="/demo', 'href="/app/demo');
 
   return <div dangerouslySetInnerHTML={{ __html: body }} />;
 }
