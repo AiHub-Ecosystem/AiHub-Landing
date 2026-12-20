@@ -11,7 +11,7 @@ const HOME_HTML = readFileSync(
 const REWRITTEN = rewriteHomeBody(HOME_HTML);
 
 describe("landing home rewrites", () => {
-  it("replaces the pretty-printed hero with AIHub copy", () => {
+  it("replaces the pretty-printed hero with EduAI copy", () => {
     expect(REWRITTEN).toContain("Hệ sinh thái API AI");
     expect(REWRITTEN).not.toContain("Dependable data by");
     expect(REWRITTEN).not.toContain("Meltano is an ETL platform");

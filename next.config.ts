@@ -26,6 +26,20 @@ const appRoutes = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // Local dev only: production nginx sends /app to the Console service. Set
+  // EDUAI_APP_DEV_ORIGIN (e.g. http://localhost:3000) to proxy it here.
+  async rewrites() {
+    const origin = process.env.EDUAI_APP_DEV_ORIGIN;
+    if (process.env.NODE_ENV !== "development" || !origin) return [];
+    return [
+      { source: "/app", destination: `${origin}/app`, basePath: false },
+      {
+        source: "/app/:path*",
+        destination: `${origin}/app/:path*`,
+        basePath: false,
+      },
+    ];
+  },
   async redirects() {
     return appRoutes.map((source) => ({
       source,
