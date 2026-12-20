@@ -298,6 +298,10 @@ export function ProductTabs() {
   const [cycle, setCycle] = useState(0);
 
   useEffect(() => {
+    document.documentElement.dataset.hydrated = "true";
+  }, []);
+
+  useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
       return;
     const id = window.setInterval(

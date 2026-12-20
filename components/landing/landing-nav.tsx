@@ -2,10 +2,10 @@ import Link from "next/link";
 import { EduaiLogo } from "@/components/brand/eduai-logo";
 
 const NAV = [
-  { label: "Sản phẩm", href: "/product" },
-  { label: "Tài liệu", href: "/docs" },
+  { label: "Sản phẩm", href: "/app/product" },
+  { label: "Tài liệu", href: "/app/docs" },
   { label: "Bảng giá", href: "#bang-gia" },
-  { label: "Demo", href: "/demo" },
+  { label: "Demo", href: "/app/demo" },
 ];
 
 export function LandingLogo() {
@@ -23,9 +23,9 @@ export function LandingNav({ signedIn }: { signedIn: boolean }) {
         <LandingLogo />
         <div className="al-nav-links">
           {NAV.map((item) => (
-            <Link key={item.label} href={item.href}>
+            <a key={item.label} href={item.href}>
               {item.label}
-            </Link>
+            </a>
           ))}
         </div>
         <div className="al-nav-actions">

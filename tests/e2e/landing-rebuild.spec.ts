@@ -60,10 +60,13 @@ test("The LMS Sandbox Playground switches steps, skills, and code views", async 
     "aria-selected",
     "true"
   );
-  await expect(trial.getByRole("tab", { name: /Writing/ })).toBeVisible();
-  await expect(trial.getByRole("tab", { name: /Speaking/ })).toBeVisible();
-  await expect(trial.getByRole("tab", { name: /Listening/ })).toBeVisible();
-  await expect(trial.getByRole("tab", { name: /Reading/ })).toBeVisible();
+  const skills = trial.getByRole("tablist", {
+    name: "Kỹ năng IELTS trong bước hiện tại",
+  });
+  await expect(skills.getByRole("tab", { name: /Writing/ })).toBeVisible();
+  await expect(skills.getByRole("tab", { name: /Speaking/ })).toBeVisible();
+  await expect(skills.getByRole("tab", { name: /Listening/ })).toBeVisible();
+  await expect(skills.getByRole("tab", { name: /Reading/ })).toBeVisible();
 
   await trial.getByRole("tab", { name: "Prompt AI" }).click();
   const text = trial.getByTestId("trial-text");
