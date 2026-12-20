@@ -10,14 +10,16 @@ test("homepage owns its assets and links into the application", async ({
     if (response.status() >= 400) failures.push(response.url());
   });
   await page.goto("/");
-  await expect(page).toHaveTitle("AIHub — Luyện viết IELTS thông minh hơn");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("AiHub");
+  await expect(page).toHaveTitle("EduAI — Luyện viết IELTS thông minh hơn");
   await expect(
-    page.getByRole("link", { name: "Khám phá giải pháp" })
-  ).toHaveAttribute("href", "/app/demo");
+    page.getByRole("heading", { level: 1, name: /chuẩn giám khảo/ })
+  ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Dùng thử API Writing" })
-  ).toHaveAttribute("href", "/app/demo/scoring#demo-steps");
+    page.getByRole("link", { name: /Bắt đầu miễn phí/ })
+  ).toHaveAttribute("href", "/app/register");
+  await expect(
+    page.getByRole("link", { name: /Dùng thử key ngay/ })
+  ).toHaveAttribute("href", "#dung-thu");
   await page.evaluate(() => document.fonts.ready);
   expect(failures).toEqual([]);
   expect(await page.locator('[src^="/app/"]').count()).toBe(0);

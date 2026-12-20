@@ -1,22 +1,8 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
-import { rewriteHomeBody } from "../lib/home-rewrites";
+import { AihubLanding } from "@/components/landing/aihub-landing";
+
+// Read AIHUB_PUBLIC_TRIAL_API_KEY at request time, not at image build time.
+export const dynamic = "force-dynamic";
 
 export default function LandingPage() {
-  const source = readFileSync(
-    path.join(process.cwd(), "data/home.html"),
-    "utf8"
-  );
-  const headerEnd = source.indexOf("</header>");
-  const footerStart = source.lastIndexOf("<footer");
-  const body = rewriteHomeBody(
-    source.slice(
-      headerEnd < 0 ? 0 : headerEnd + 9,
-      footerStart < 0 ? source.length : footerStart
-    )
-  )
-    .replaceAll('href="/product', 'href="/app/product')
-    .replaceAll('href="/demo', 'href="/app/demo');
-
-  return <div dangerouslySetInnerHTML={{ __html: body }} />;
+  return <AihubLanding signedIn={false} />;
 }
